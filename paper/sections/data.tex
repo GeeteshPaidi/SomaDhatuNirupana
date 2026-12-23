@@ -1,0 +1,39 @@
+\section{Data}\label{sec:data}
+
+\subsection{CLASS Level-1 spectra}\label{sec:class}
+CLASS carries sixteen e2v CCD-236 swept-charge devices (SCDs) of \SI{4}{cm^2} each, behind a collimator with a field of view of about 14\textdegree{} full width \citep{Narendranath2014,Radhakrishna2020,Pillai2021}. We use the public Level-1 product distributed by the Indian Space Science Data Centre (ISSDC). Each Level-1 file is a pulse-height table of 2048 channels holding the counts summed over the SCDs listed in the \texttt{SCD\_USED} keyword for one \SI{8}{s} integration, together with the four footprint corner coordinates, the solar incidence angle \texttt{SOLARANG}, the emission angle \texttt{EMISNANG}, the exposure time, detector temperature and the processing-software version.
+
+The maps use \NMonths{} monthly archives (December 2020; January and February 2021; March 2022; March 2024; and every month from November 2024 to May 2026), totalling \NRawFiles{} Level-1 exposures. The archives from February 2022 to December 2023 form a second epoch, which is mapped separately as a test of repeatability (\cref{sec:epochs}); of these, only March 2022 is also in the primary set. To characterise the yield of usable dayside spectra over time, we also processed all \NArchEarly{} monthly archives available from December 2020 through December 2023 (December 2021 and January 2022 are not available). The fraction of dayside spectra that pass all quality criteria is \PassYrTwentyOne\% in 2021 (\PassYrTwentyOneLo--\PassYrTwentyOneHi\% per month), early in the rise of solar cycle 25, but \PassYrTwentyTwo\% in 2022 and \PassYrTwentyThree\% in 2023, comparable to the \PassLate\% of the November 2024 -- May 2026 archives (\cref{tab:months,tab:early}). The low yield of the earliest archives reflects our per-spectrum criteria at low solar activity, not an absence of usable data; summed-spectrum analyses recover abundances from these years \citep{Narendranath2024}.
+
+A survey of \NHeaderSample{} headers sampled uniformly from all months (\cref{tab:headers}) shows that all sampled headers list 2048 channels and a nominal gain of \SI{13.5}{eV/channel}. The emission angle is $<\SI{3e-6}{\degree}$, so the instrument views at nadir. Exposures are \SI{8}{s} except for \PctPartialExp{}\% partial integrations (\SIrange{1.8}{7.8}{s}). The number of SCDs summed varies: \PctNotAllSCD{}\% of exposures use fewer than 16 devices, so the effective area changes from file to file. The response keywords (\texttt{RESPFILE}, \texttt{ANCRFILE}) are empty and the background keyword is \texttt{NONE}; a response matrix and an ancillary response are released separately in the CLASS calibration bundle (\cref{sec:detector}).
+
+\begin{table*}[!tp]
+\centering
+\small
+\caption{CLASS Level-1 header survey (\NHeaderSample{} files, 200 per month).}\label{tab:headers}
+\begin{tabular}{ll}
+\toprule
+Keyword & Value / range \\
+\midrule
+\texttt{DETCHANS} & 2048 in all files \\
+\texttt{GAIN} & \SI{13.5}{eV/channel} in all files (fitted in-flight value: \cref{sec:calib}) \\
+\texttt{EXPOSURE} & \SI{8}{s} (\PctFullExp{}\%); partial integrations \SIrange{1.8}{7.8}{s} \\
+\texttt{SCD\_USED} & 16 SCDs in \PctAllSCD{}\%; 1--15 otherwise \\
+\texttt{EMISNANG} & $<\SI{3e-6}{\degree}$ (nadir) \\
+\texttt{SOLARANG} & \SIrange{0}{166}{\degree} (= \texttt{PHASEANG}) \\
+\texttt{TEMP} & \SIrange{-54}{-22}{\celsius} (median \SI{-41}{\celsius}) \\
+\texttt{SW\_VERSN} & 2.0 (Dec 2020--Feb 2021), 2.1 (later) \\
+\texttt{RESPFILE}, \texttt{ANCRFILE} & empty \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{GOES XRS solar soft X-ray data}\label{sec:goes}
+The CLASS archive contains no measurement of the incident solar spectrum. We characterise it with the 1-minute science-quality averages of the GOES XRS from NOAA/NCEI (GOES-16 for 2020--2023 and GOES-18 for 2024--2026, in each case with the other satellite filling minutes without a good primary value). The Moon and the Earth see the same solar disk to within a fraction of a degree. For each minute we derive the isothermal temperature $T$ and emission measure from the ratio of the \SIrange{0.05}{0.4}{nm} (XRS-A) and \SIrange{0.1}{0.8}{nm} (XRS-B) channels \citep{White2005}, using the CHIANTI-based response tables with coronal abundances implemented in \texttt{sunkit-instruments} \citep{SunPy2020}. Each CLASS exposure is assigned the values of the nearest GOES minute to its mid-time (tolerance \SI{1}{min}).
+
+A CLASS integration lasts only \SI{8}{s}. To test the effect of the 1-minute averaging, we refitted all dayside spectra of December 2024, June 2025 and December 2025 using the GOES-18 1\,s fluxes (\texttt{flx1s}) averaged over each \SI{8}{s} integration. Because the 1\,s and 1-minute products differ in their absolute XRS-A level, the 1\,s fluxes were first rescaled minute by minute to the 1-minute level, so that the test isolates the sub-minute variability. For the \GosN{} spectra that pass the quality criteria with both inputs, the exposure-matched temperature differs from the 1-minute value by a median of \GosTMed\% (5--95\%: \GosTLo\% to \GosTHi\%). The median change in the retrieved ratios is \GosMgMed\% for Mg/Si and \GosAlMed\% for Al/Si (16th--84th percentiles \GosMgLo\% to \GosMgHi\% and \GosAlLo\% to \GosAlHi\%). For the \GosBigPct\% of spectra whose temperature changes by more than 10\%, mostly during rapid flux variations, the changes are larger (Mg/Si \GosMgBigMed\%, 16th--84th percentiles \GosMgBigLo\% to \GosMgBigHi\%; Al/Si \GosAlBigMed\%, \GosAlBigLo\% to \GosAlBigHi\%). For spectra that pass both fits, this test supports the use of the 1-minute inputs for aggregate mapping; individual spectra taken during rapid flux variations, especially their Mg/Si, carry an additional uncertainty.
+
+Below the B1 flux level ($F_{0.1-0.8\,\mathrm{nm}} < \SI{1e-7}{W\,m^{-2}}$), the GOES ratio temperature is unreliable: it is either pinned at the lower edge of the response table (\SI{2.8}{MK}) or diverges (\cref{sec:goes_proxy}). Exposures taken below B1 are therefore excluded from all maps.
+
+\subsection{Reference data for validation}\label{sec:refdata}
+For validation we use the best-estimate average soil compositions of the Apollo 11, 12, 14, 15, 16 and 17 and Luna 16, 20 and 24 landing sites, compiled from returned-sample analyses (\citealp{Heiken1991}, Table 7.15; \citealp{Basu1998}) (\cref{tab:sites}), and the Lunar Prospector GRS oxide maps of \citet{Prettyman2006}. The latter are distributed by the Planetary Data System (PDS) Geosciences Node on 5\textdegree{} equal-area pixels \citep{PrettymanPDS2012}. Oxide weight fractions are converted to element weight ratios relative to Si using standard stoichiometric factors.

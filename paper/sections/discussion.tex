@@ -1,0 +1,106 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Sensitivity of retrieved weight ratios to the solar spectrum}\label{sec:solar_sens}
+The retrieved ratios depend appreciably on the incident spectrum. Each K line is excited by the part of the solar spectrum above its own edge (Mg \SI{1.305}{keV}, Si \SI{1.84}{keV}, Ca \SI{4.04}{keV}), and at coronal temperatures that part is dominated by a few He-like line complexes whose relative strengths change steeply with temperature.
+
+In our synthetic tests, a spectrum 30\% hotter than assumed biases Mg/Si by \SynHotMg\% and changes Ca/Si by an order of magnitude. Refitting real data with the GOES temperature scaled by 0.8 and 1.2 changes the median Mg/Si by \TsensMgLo\% and \TsensMgHi\%, and Al/Si by \TsensAlLo\% and \TsensAlHi\%.
+
+Mg/Si is about three times as sensitive as Al/Si because of where the K edges lie relative to the solar lines. Photons above the Si K edge (\SI{1.84}{keV}) excite all three elements, so changes in that part of the spectrum largely cancel in both ratios. The ratios therefore respond mainly to photons that excite the numerator element but not Si. For Al this band is narrow (\SIrange{1.56}{1.84}{keV}) and contains only weak lines (e.g.\ Al\,\textsc{xii}). For Mg it is wider (\SIrange{1.305}{1.84}{keV}) and contains the strong Mg\,\textsc{xi} and Mg\,\textsc{xii} lines, whose emission relative to the Si\,\textsc{xiii} and S\,\textsc{xv} complexes changes with temperature.
+
+In the CHIANTI spectra used here, the emission per unit emission measure peaks at about \SI{6.4}{MK} for the Mg\,\textsc{xi} resonance line, \SI{8.0}{MK} for Al\,\textsc{xii}, \SI{9.8}{MK} for Mg\,\textsc{xii}, \SI{9.9}{MK} for Si\,\textsc{xiii} and \SI{14.4}{MK} for S\,\textsc{xv}. Between 3 and \SI{8}{MK} all of these lines brighten, but the lines that form at higher temperatures brighten much faster: Mg\,\textsc{xi} by a factor of about 5, Si\,\textsc{xiii} by about 34 and S\,\textsc{xv} by about 250. The flux above the Si edge therefore grows faster than the Mg\,\textsc{xi} flux that excites Mg but not Si, and the Mg/Si excitation ratio falls. To quantify this, we weight the CHIANTI spectrum above each K edge by an $E^{-2.7}$ photoabsorption cross-section, which approximates the K-shell cross-sections of Mg, Al and Si in \texttt{xraylib} (power-law fits from each edge to between 3 and \SI{10}{keV} give indices between $-2.5$ and $-2.8$). The ratio of Mg to Si excitation falls by a factor of 3.9 between 3 and \SI{8}{MK}, and that of Al to Si by a factor of 1.6. The \texttt{xraylib} cross-sections, which the forward model uses, give the same factors.
+
+\subsection{GOES as a proxy for the solar spectrum}\label{sec:goes_proxy}
+GOES provides an estimate of the solar state for every CLASS exposure from public data, with known limitations. The two-channel temperature is a single isothermal value, weighted towards the hottest plasma, and below the B1 level it is unreliable; in our data it was pinned to the edge of the response table or diverged there. The GOES-16 and GOES-18 temperatures agree to 0.5\% in their overlap.
+
+In the synthetic tests at \SI{5}{MK}, which are generated and fitted with the same isothermal spectrum, Ca/Si is poorly constrained because such a spectrum barely excites Ca (\cref{sec:synthetic}). In the observations, a further error can arise because the real corona is multi-thermal and the isothermal approximation underpredicts the flux above \SI{4}{keV} at the temperatures typical of our data; this affects Ca, Ti and Fe most. The residual orbit-to-orbit striping in the maps is consistent with solar-spectrum errors of this kind.
+
+\subsection{Comparison with XSM solar spectra}\label{sec:xsm}
+To test the GOES approximation directly, we used spectra of the Chandrayaan-2 Solar X-ray Monitor \citep{Mithun2020} for three months chosen in advance (December 2024, June 2025 and December 2025). We generated 1-minute Level-2 spectra from the public Level-1 data with the instrument team's software (XSMDAS 2.0, calibration database of 6 November 2026), using its standard good-time filter and area scaling. This calibration follows the cross-calibration of XSM with the DAXSS spectrometer on INSPIRESat-1 and with GOES-16 XRS \citep{Mithun2026}. It lowers the on-axis effective area relative to the release of 11 November 2025 by about half at \SI{1.3}{keV}, a quarter at \SI{2}{keV} and 2\% at \SI{6}{keV}, and so raises the inferred solar flux at the energies that excite Mg. XSM observes the Sun only when it is within the field of view. Of the 92 days of these months, we obtained XSM Level-1 files for 91, and the Sun was in the field of view on 62 of them, for part of each orbit. Its 1-minute spectra overlap \XsmNClass{} mapping-set CLASS exposures (\XsmNMin{} XSM minutes).
+
+We fitted each XSM minute in \SIrange{1.3}{10}{keV} with the same CHIANTI table, using the response matrix of the XSM calibration database, with a single temperature (1T) and with two temperatures (2T). The range covers the Mg K edge (\SI{1.305}{keV}) and stays above the lower limit of the CHIANTI table (\SI{1.01}{keV}). We then refitted the overlapping CLASS spectra with the XSM-derived spectrum in place of the GOES one, keeping everything else unchanged. Of the overlapping exposures, \XsmOneN{} have CLASS fits of quality 0 with both the GOES and the isothermal XSM spectrum, \XsmTwoN{} with both the GOES and the two-temperature spectrum, and \XsmNBoth{} with all three. Each median below uses the corresponding subset; \cref{tab:xsmregimes} uses the common subset.
+
+\paragraph{Fits to the XSM spectra}
+\Cref{fig:xsmfits} shows a representative XSM spectrum near the local baseline and one during a flare. We group the spectra by relative flare enhancement $F$, the GOES XRS-B flux divided by its 12-hour running 10th percentile: near the local baseline ($F<1.5$), moderate enhancement, mostly weak flares or flare decay ($1.5\le F<3$), and strong enhancement, i.e.\ flares ($F\geq3$). The median reduced $\chi^2$ of the isothermal fits is \XsmFitLoChiOne, \XsmFitMidChiOne{} and \XsmFitHiChiOne{} in the three groups, and that of the two-temperature fits \XsmFitLoChiTwo, \XsmFitMidChiTwo{} and \XsmFitHiChiTwo. The isothermal model underpredicts the counts at \SIrange{1.3}{1.55}{keV}, a band whose photons excite Mg but neither Al nor Si, and does so increasingly with activity: the median ratio of observed to model counts is \XsmFitLoLowOne, \XsmFitMidLowOne{} and \XsmFitHiLowOne. For the two-temperature model it is \XsmFitLoLowTwo, \XsmFitMidLowTwo{} and \XsmFitHiLowTwo.
+
+The enhancement $F$ can therefore guide the choice of model. For $F\geq3$ a two-temperature spectrum is needed, as expected physically: XSM spectra of the active Sun are commonly described by a cooler component from the non-flaring active-region and quiet corona and, during flares, a hotter component from the flaring loops \citep{Mondal2021,Ng2024}. An isothermal fit returns a single compromise temperature. In these months near solar maximum, two temperatures are also preferred at lower $F$, where the isothermal misfit is smaller.
+
+The fit range matters as well. With fits from \SI{1.5}{keV}, the cool component reaches the \SI{2}{MK} lower limit of the fit in \XsmBandFloor\% of the spectra, so its contribution at the Mg K edge is an extrapolation that the data do not constrain. For lunar fluorescence, the fitted band should include the Mg K edge wherever the calibration allows.
+
+\paragraph{Effect on the ratios}
+The XSM isothermal temperatures are lower than the GOES values, with a median ratio of \XsmTRatio{} (16th--84th percentile \XsmTRatioLo--\XsmTRatioHi). With the XSM isothermal spectrum, the median Al/Si changes by \XsmOneAl\% (16th--84th percentile \XsmOneAlLo{} to \XsmOneAlHi\%) and the median Mg/Si by \XsmOneMg\% (\XsmOneMgLo{} to \XsmOneMgHi\%; \XsmOneN{} spectra, \cref{fig:xsm}). With the two-temperature XSM spectrum, the changes are \XsmTwoAl\% for Al/Si and \XsmTwoMg\% for Mg/Si (\XsmTwoN{} spectra). The per-month medians are listed in \cref{tab:xsm}. The Mg/Si result depends on the XSM calibration and fit range as well as on the assumed thermal structure (\cref{tab:xsmsens}). With the current calibration and a fit from \SI{1.5}{keV}, the isothermal change nearly vanishes and the two-temperature change grows to \XsmBandTwoMg\%; with the 2025 calibration release and the same range, the isothermal change is positive. We adopt the current calibration and the range that includes the Mg K edge.
+
+\Cref{tab:xsmregimes} lists the results by $F$. Absolute GOES classes are not useful for this grouping in these months, because the background flux near solar maximum is itself at C level: all of the compared exposures have an XRS-B flux of at least B5, and 96\% of them at least C1. With the two-temperature spectrum, Al/Si changes by \XsmRegLoTwoAl\% in all three groups, and Mg/Si by \XsmRegLoTwoMg\% near the baseline and \XsmRegHiTwoMg\% in flares. With the isothermal spectrum, Mg/Si changes by \XsmRegLoOneMg\% near the baseline but only by \XsmRegHiOneMg\% in flares, where the isothermal model describes the Mg-exciting flux worst. This compares model-dependent shifts between groups in the quality-selected overlap sample; it does not measure the accuracy of GOES within each group. The lowest-enhancement group represents intervals near the local baseline; quiet-Sun and pre-flare intervals are not tested separately.
+
+The effect on the spatial pattern can be tested in the same sample. Between the GOES-based and XSM-based medians of the \XsmPatN{} 5\textdegree{} cells with at least five common spectra, the correlation is $r=\XsmPatAlOne$ (isothermal) and \XsmPatAlTwo{} (two-temperature) for Al/Si, and \XsmPatMgOne{} and \XsmPatMgTwo{} for Mg/Si.
+
+Three conclusions follow. First, Al/Si is the more robust product: its median shifts by \XsmOneAl{} to \XsmTwoAl\% and its pattern is nearly unchanged. Second, the GOES isothermal approximation overestimates Mg/Si relative to XSM in these months: with the current calibration and a fit range that includes the Mg K edge, both descriptions of the solar spectrum lower the median, by 16 to 36\%. The two-temperature change lies outside the range obtained by scaling the GOES temperature by 0.8 and 1.2 (\TsensMgLo\% to \TsensMgHi\%), because a single temperature cannot reproduce the additional flux of the cool component. Third, the Mg/Si pattern is only partly preserved, so local Mg/Si contrasts should be interpreted with more caution than those of Al/Si.
+
+The shift in Mg/Si is relevant to the offset from the returned soils. The mapped Mg/Si is on average \SiteScaleMg{} times the soil value at the nine landing sites, which a decrease of \SiteCancelMg\% would cancel; the XSM-based changes in Mg/Si are of this size. For Al/Si (\SiteScaleAl{} times, \SiteCancelAl\%) they are much too small. The solar spectrum can therefore account for much of the Mg/Si offset but not that of Al/Si, although the three months do not sample the sites separately.
+
+We keep the uniform GOES isothermal model for mapping, because XSM observes only part of the CLASS exposures, and we do not rescale the maps. Neither description fits the XSM spectra perfectly (median reduced $\chi^2$ of \XsmChiOne{} and \XsmChiTwo), plausibly in part because of variable coronal abundances, so this comparison constrains, rather than removes, the solar-spectrum systematic. A full XSM-based treatment of all months, ideally with free abundances, is a natural extension. A pixel-by-pixel comparison with the XSM-based abundance maps of \citet{Narendranath2024} would be the most direct external test of our maps, but to our knowledge those maps are not publicly available.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_xsm_fits.pdf}
+\caption{Representative 1-minute XSM spectra near the local baseline (left) and during a flare (right), with isothermal (1T, solid) and two-temperature (2T, dashed) CHIANTI fits. Each example is the spectrum whose 2T reduced $\chi^2$ is closest to the median of its group ($F<1.5$ and $F\geq3$). Lower panels: residuals in units of the combined statistical and systematic uncertainty. Fits use \SIrange{1.3}{10}{keV}; in the grey band the models are extrapolated. The dotted line marks the Mg K edge (\SI{1.305}{keV}).}\label{fig:xsmfits}
+\end{figure*}
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_xsm.pdf}
+\caption{GOES- versus XSM-based solar spectra. The \XsmNClass{} CLASS exposures of December 2024, June 2025 and December 2025 overlap XSM observations; the panels show those with quality-0 CLASS fits under both the GOES and the respective XSM spectrum (\XsmOneN{} for 1T, \XsmTwoN{} for 2T). Left: XSM isothermal temperature against GOES temperature (dashed: equality). Middle and right: change in Mg/Si and Al/Si when the CLASS spectra are refitted with the XSM isothermal (1T) or two-temperature (2T) spectrum instead of the GOES one; vertical lines mark the medians, given above the panels.}\label{fig:xsm}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Median change (\%) in Mg/Si and Al/Si when CLASS spectra are refitted with XSM-derived solar spectra instead of the GOES isothermal spectrum (\XsmOneN{} spectra with quality-0 CLASS fits for the isothermal and \XsmTwoN{} for the two-temperature spectrum).}\label{tab:xsm}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{XSM isothermal} & \multicolumn{2}{c}{XSM two-temperature} \\
+Month & Mg/Si & Al/Si & Mg/Si & Al/Si \\
+\midrule
+December 2024 & \XsmOneMgMA & \XsmOneAlMA & \XsmTwoMgMA & \XsmTwoAlMA \\
+June 2025 & \XsmOneMgMB & \XsmOneAlMB & \XsmTwoMgMB & \XsmTwoAlMB \\
+December 2025 & \XsmOneMgMC & \XsmOneAlMC & \XsmTwoMgMC & \XsmTwoAlMC \\
+\midrule
+All & \XsmOneMg & \XsmOneAl & \XsmTwoMg & \XsmTwoAl \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Dependence of the median change (\%) in Mg/Si and Al/Si on the XSM calibration release and on the XSM fit range, for the same CLASS exposures as in \cref{tab:xsm}. The last row is the adopted analysis.}\label{tab:xsmsens}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{Isothermal} & \multicolumn{2}{c}{Two-temp.} \\
+Calibration & Range (keV) & Mg/Si & Al/Si & Mg/Si & Al/Si \\
+\midrule
+11 Nov 2025 & 1.5--10 & \XsmOldOneMg & \XsmOldOneAl & \XsmOldTwoMg & \XsmOldTwoAl \\
+6 Nov 2026 & 1.5--10 & \XsmBandOneMg & \XsmBandOneAl & \XsmBandTwoMg & \XsmBandTwoAl \\
+6 Nov 2026 & 1.3--10 & \XsmOneMg & \XsmOneAl & \XsmTwoMg & \XsmTwoAl \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Median change (\%) in Mg/Si and Al/Si (16th and 84th percentiles in parentheses) when CLASS spectra are refitted with XSM-derived solar spectra instead of the GOES isothermal spectrum, by relative flare enhancement $F$, the GOES XRS-B flux divided by its 12-hour running 10th percentile; $N$ is the number of spectra with quality-0 CLASS fits under the GOES, XSM isothermal and XSM two-temperature spectra (\XsmNBoth{} in total), so all columns use the same spectra; temperatures are medians.}\label{tab:xsmregimes}
+\small
+\input{tables/xsm_regimes}
+\end{table*}
+
+\subsection{The instrumental aluminium component}
+The Al K$\alpha$ excess in sunlit nightside spectra is most likely produced by solar X-rays reaching aluminium in the instrument (filters, frames, housing; \citealp{Pillai2021}) when the Sun can illuminate its Moon-facing side (\cref{sec:background}). The primary model does not include this component on the dayside, where we expect it to be negligible. It nevertheless matters for dayside Al/Si whenever sunlit nightside spectra are used as background, or when its amplitude is left free. Subtracting a mean nightside spectrum can remove lunar Al signal, because the component varies among exposures. A free amplitude competes with the lunar Al line and lowers the correlation of Al/Si with GRS, while that of Mg/Si is unchanged (\cref{sec:alt}). Other XRF instruments with aluminium structures or filters could show a similar effect, which the same nightside test would reveal.
+
+\subsection{Limitations}\label{sec:limitations}
+\begin{enumerate}
+\item \emph{Approximate solar spectrum.} The solar spectrum is isothermal at the GOES temperature. In synthetic tests, temperature errors of $+30$\% and $-20$\% bias Mg/Si by \SynHotMg\% and \SynColdMg\%, and Al/Si by \SynHotAl\% and \SynColdAl\%. Scaling the GOES temperature of real data by 0.8 and 1.2 changes Mg/Si by \TsensMgLo\% and \TsensMgHi\%, and Al/Si by \TsensAlLo\% and \TsensAlHi\% (\cref{sec:solar_sens}). The XSM comparison for three months (\cref{sec:xsm}) lowers Mg/Si by 16 to 36\% and Al/Si by 5 to 11\%; the two-temperature changes are larger than those obtained by scaling the GOES temperature. Ca/Si, Ti/Si and Fe/Si are not retrieved with this approach.
+\item \emph{Ratios, not absolute abundances.} The products are elemental weight ratios to Si derived through the forward model; they are neither line-flux ratios nor absolute abundances. No absolute flux calibration is used: the amplitude $A$ absorbs the solar flux, area and geometry. Errors in the relative efficiency of the Mg, Al and Si lines would rescale the ratios (item 3).
+\item \emph{Detector efficiency.} The energy dependence of the released ARF is applied, and all SCDs are assumed to have the same response, so that summing fewer than 16 devices only rescales the amplitude. The ARF is a pre-launch product; any error in the relative efficiency at the Mg, Al and Si lines, for example from in-flight changes of the devices, would rescale the ratios. Both ratios are higher than the returned soils (mean difference \SiteMgTwoBias{} for Mg/Si and \SiteAlTwoBias{} for Al/Si, with median Al/Si \MedAl), consistent with such a scale error; the solar spectrum can account for much of the Mg/Si offset (\cref{sec:xsm}). A scale error would leave the pattern and the correlations of the maps unchanged.
+\item \emph{Physical effects not modelled.} Particle-size and roughness effects, phase-angle dependence beyond the plane-parallel geometry, and the angular dependence of scattering are not modelled.
+\item \emph{Spatial resolution.} Footprints are $25\times37$\,km. The maps are 2\textdegree{} and should not be interpreted at finer scales.
+\item \emph{Small validation sample.} Nine landing sites, sampled at the scale of a footprint, give a test with little statistical power. The GRS comparison is limited by the GRS resolution and by its own model dependence for Mg and Al.
+\end{enumerate}

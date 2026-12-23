@@ -1,0 +1,92 @@
+\section{Validation}\label{sec:validation}
+
+The comparison with reference data uses the following choices, which were fixed in advance:
+\begin{itemize}
+\item the matching radii (1, 2 and 5\textdegree, with 2\textdegree{} primary);
+\item the statistics: Pearson and Spearman coefficients with bootstrap 95\% confidence intervals, leave-one-site-out ranges, and a 20\textdegree{} spatial block bootstrap for GRS;
+\item the support criterion: Pearson $r>0$ with a 95\% confidence interval that excludes zero, in both the landing-site and the GRS comparison.
+\end{itemize}
+The model configuration itself was partly informed by reference data, as described in \cref{sec:uncert}. Both comparisons use elemental weight ratios on both sides: the CLASS values are derived through the forward model (\cref{sec:products}), and the reference oxide abundances are converted with stoichiometric factors (\cref{sec:refdata}).
+
+\subsection{Landing sites}\label{sec:sites}
+\Cref{tab:sites} lists the returned-soil ratios (average soil compositions; \citealp{Heiken1991}, Table 7.15; \citealp{Basu1998}) and the CLASS weighted means of all quality-0 footprints whose centres lie within 2\textdegree{} (great-circle distance, about \SI{61}{km}) of each site, each with its full inverse-variance weight. The errors are formal statistical standard errors, $(\sum_i w_i)^{-1/2}$.
+\begin{itemize}
+\item \emph{Al/Si, 2\textdegree:} $r=\SiteAlTwoR$ (95\% CI \SiteAlTwoCI), Spearman $\rho=\SiteAlTwoRho$ ($p=\SiteAlTwoRhoP$), leave-one-out range \SiteAlTwoLooLo--\SiteAlTwoLooHi.
+\item \emph{Al/Si, other radii:} $r=\SiteAlOneR$ (CI \SiteAlOneCI) at 1\textdegree{} and $r=\SiteAlFiveR$ (CI \SiteAlFiveCI) at 5\textdegree.
+\item \emph{Mg/Si, 2\textdegree:} $r=\SiteMgTwoR$ (\SiteMgTwoCI), Spearman $\rho=\SiteMgTwoRho$ ($p=\SiteMgTwoRhoP$), leave-one-out range \SiteMgTwoLooLo--\SiteMgTwoLooHi.
+\item \emph{Mg/Si, other radii:} $r=\SiteMgOneR$ (CI \SiteMgOneCI) at 1\textdegree{} and $r=\SiteMgFiveR$ (CI \SiteMgFiveCI) at 5\textdegree.
+\end{itemize}
+Omitting Apollo 16 gives the lowest leave-one-site-out correlation for both ratios ($r=\SiteAlTwoLooLo$ for Al/Si and \SiteMgTwoLooLo{} for Mg/Si); the larger drop for Mg/Si shows that its site correlation depends strongly on that site.
+
+The CLASS site means have small statistical errors (\cref{tab:sites}). Their scatter about the soil values is therefore mostly systematic. Footprints of $25\times37$\,km average over terrain much larger than the sampled landing sites, and several sites lie near geological contacts, including mare--highland boundaries (e.g.\ Apollo 15 and 17). Both ratios meet the site criterion at the primary radius of 2\textdegree, and both do so in each epoch separately (\cref{sec:epochs}). With nine sites the result is sensitive to the radius: the 95\% interval includes zero for Mg/Si at 1\textdegree{} and for Al/Si at 5\textdegree. At 2\textdegree{} the Mg/Si result is the weaker of the two, and its rank correlation is not significant ($p=\SiteMgTwoRhoP$).
+
+\begin{table*}[!tp]
+\centering
+\caption{Landing-site validation at 2\textdegree{} radius: returned-soil element weight ratios and CLASS element weight ratios (weighted means $\pm$ formal standard error) of the quality-0 footprints whose centres lie within 2\textdegree.}\label{tab:sites}
+\input{tables/sites}
+\end{table*}
+
+\subsection{Lunar Prospector GRS}\label{sec:grs}
+For each 5\textdegree{} equal-area GRS pixel, the CLASS value is the inverse-variance-weighted mean of the quality-0 footprints whose centres lie in the pixel. All \GrsMgN{} pixels contain at least 20 footprints. On these pixels:
+\begin{itemize}
+\item \emph{Al/Si:} $r=\GrsAlR$ (block-bootstrap 95\% CI \GrsAlCI; Spearman $\rho=\GrsAlRho$);
+\item \emph{Mg/Si:} $r=\GrsMgR$ (\GrsMgCI; $\rho=\GrsMgRho$).
+\end{itemize}
+Both meet the GRS criterion (\cref{fig:validation}). The correlations are stable under the count-threshold test: Al/Si $r=\GrsAlR$, \GrsAlRMinK{} and \GrsAlRMinKKK, and Mg/Si $r=\GrsMgR$, \GrsMgRMinK{} and \GrsMgRMinKKK, for thresholds of 300, 1000 and 3000 counts (\NMapped, \NMappedMinK{} and \NMappedMinKKK{} spectra). Restricting to GOES $\geq$ B3 leaves them unchanged, as expected, because it removes only 468 spectra.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_validation.pdf}
+\caption{Comparison with landing-site soils and Lunar Prospector GRS. Top: CLASS ratios within 2\textdegree{} of the landing sites against returned-soil ratios; vertical error bars are formal standard errors (mostly smaller than the symbols). Bottom: CLASS against Lunar Prospector GRS ratios on 5\textdegree{} equal-area pixels.}\label{fig:validation}
+\end{figure*}
+
+\subsection{Additional landing sites}\label{sec:newsites}
+Four more recent landing sites have in-situ or returned-sample measurements: Chang'E-3 (Active Particle-induced X-ray Spectrometer, APXS; \citealp{Ng2023}), Chang'E-5 and Chang'E-6 (returned soils; \citealp{Li2022CE5,Li2024CE6}) and Chandrayaan-3 (Alpha Particle X-ray Spectrometer, also APXS; \citealp{Vadawale2024}). We treat them as an exploratory comparison, outside the support criterion. \Cref{tab:newsites} gives the CLASS values extracted with the same 2\textdegree{} procedure (\NewSiteFpMin--\NewSiteFpMax{} footprints per site). Over all 13 sites, CLASS correlates with the reference values with $r=\AllSiteAlR$ (Al/Si) and \AllSiteMgR{} (Mg/Si); the four new sites alone give $r=\NewSiteAlR$ and \NewSiteMgR, from only four points. As at the Apollo and Luna sites, CLASS is systematically higher (median CLASS/reference over the 13 sites: \AllSiteAlScale{} for Al/Si and \AllSiteMgScale{} for Mg/Si), consistent with relative maps (\cref{sec:limitations}, items 1--3). Two caveats apply. In-situ APXS and scooped samples represent the uppermost regolith at centimetre to metre scales, whereas a footprint averages $25\times37$\,km; and Chang'E-5 lies in a young basalt unit of limited extent \citep{Che2021,Tian2021,Qian2023}, while Chang'E-6 samples a mixed regolith on the floor of the South Pole--Aitken basin.
+
+\begin{table*}[!tp]
+\centering
+\small
+\caption{Additional landing sites (exploratory comparison): reference element weight ratios and CLASS weighted means within 2\textdegree{} ($\pm$ formal standard error). Reference values are converted from oxide weight fractions with oxide-to-element mass factors, using: Chang'E-3, \citet{Ng2023}, Table 9, LS1 mean; Chang'E-5, \citet{Li2022CE5}, Table 1, bulk XRF; Chang'E-6, \citet{Li2024CE6}, soil CE6C0000YJFM00102; Chandrayaan-3, \citet{Vadawale2024}, Table 1, APXS oxide means.}\label{tab:newsites}
+\input{tables/new_sites}
+\end{table*}
+
+\subsection{Interpretation of the correlation values}\label{sec:limits_scores}
+\emph{Agreement with GRS is bounded by noise in both data sets.} We split the mapping set into two halves by alternate months, map each half separately, and correlate the two maps. Each half is aggregated onto the GRS pixels in the same way as the full set. After Spearman--Brown correction, the CLASS pixel means have reliabilities of \RelAl{} (Al/Si) and \RelMg{} (Mg/Si). For GRS we propagate the MgO, Al$_2$O$_3$ and SiO$_2$ variances and covariances of each pixel's error matrix to first order into the variance of Mg/Si and Al/Si, and define the reliability as one minus the ratio of the median error variance to the variance of the observed ratios across pixels; this gives \RelGrsAl{} and \RelGrsMg. Under these measurement-error assumptions, the estimated maximum attainable correlations are $\sqrt{R_\mathrm{CLASS}R_\mathrm{GRS}}=\CeilAl$ for Al/Si and \CeilMg{} for Mg/Si, where $R$ denotes the reliability. The observed values are about 85\% of these estimated ceilings. The GRS Mg and Al abundances are themselves model-dependent \citep{Prettyman2006}.
+
+\emph{The landing-site test depends on spatial scale.} Applied to the same nine soil averages, using the 5\textdegree{} pixel containing each site, GRS itself gives $r=\GrsSitesAl$ for Al/Si and \GrsSitesMg{} for Mg/Si. Soil averages sample metres to kilometres around each landing point \citep{Basu1998}. The CLASS site means (2\textdegree{} radius, about \SI{61}{km}) and the GRS pixels (about \SI{150}{km} across) both average over far larger areas, so both are mismatched to the samples; they differ in how they average the terrain around the sites, which at sites such as Apollo 15, 16 and 17 includes several geological units. With nine sites, the confidence intervals are wide.
+
+\emph{Cell statistic and footprint assignment.} As a robustness check, we replace the weighted mean by an inverse-variance-weighted median. For the GRS comparison, the median is taken over the quality-0 footprints whose centres lie in each 5\textdegree{} pixel, i.e.\ the aggregation of \cref{sec:grs} with the mean replaced by the median; footprint sharing does not enter the GRS comparison in either case. This changes little: GRS $r=\MedGrsAl$ (Al/Si) and \MedGrsMg{} (Mg/Si). For the 2\textdegree{} maps of \cref{fig:posthoc}, each footprint is in addition assigned to the cell containing its centre instead of being shared.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_maps_weighted_median.pdf}
+\caption{Weighted-median maps. Robustness check combining two changes to the primary maps: inverse-variance-weighted median of the footprint ratios in each 2\textdegree{} cell, with each footprint assigned to the cell containing its centre (the primary maps of \cref{fig:maps} instead share each footprint over a $5\times5$ grid of sample points). Colour scales as in \cref{fig:maps}.}\label{fig:posthoc}
+\end{figure*}
+
+\subsection{Sensitivity to the instrumental Al background}\label{sec:alt}
+In the alternative model the instrumental amplitude $\gamma$ is a free, non-negative parameter on the dayside (\NMappedvTwo{} mapped spectra). This test uses a simplified configuration: the filter transmission instead of the full ancillary response, one detector calibration per month, and an \SIrange{8}{20}{keV} background bin. We compare it with a model with $\gamma\equiv0$ in the same configuration and for the same input exposures, so the two differ only in $\gamma$. The sets of accepted spectra differ, because the quality flags depend on the fit. Differences from the primary model also reflect the simplified configuration.
+\begin{itemize}
+\item \emph{GRS:} Al/Si $r=\GrsAlRvTwo$ (\GrsAlCIvTwo) and Mg/Si $r=\GrsMgRvTwo$ (\GrsMgCIvTwo), against $r=\GrsAlRvThree$ and \GrsMgRvThree{} with $\gamma\equiv0$ in the same configuration (and \GrsAlR{} and \GrsMgR{} for the primary model).
+\item \emph{Split maps:} the Al/Si reliability of the alternative model is only \RelAlvTwo{} (estimated ceiling \CeilAlvTwo), against \RelAl{} for the primary model. This comparison includes the effect of the simplified configuration.
+\item \emph{Diagnosis:} in one farside region, the monthly median Al/Si anticorrelates with the fraction of spectra having a non-zero fitted $\gamma$ (Spearman $\rho=-0.88$), which indicates that in some months the free $\gamma$ absorbs part of the lunar Al line.
+\item \emph{Exploratory check:} restricting the alternative model to spectra with $\gamma<0.05$ (\GzPct\%) gives GRS Al/Si $r=\GzAlR$.
+\end{itemize}
+These results support the choice of $\gamma\equiv0$ on the dayside in the primary model, together with the illumination geometry (\cref{sec:background}), which does not depend on the reference data.
+
+\subsection{A second, disjoint epoch}\label{sec:epochs}
+To test repeatability, we compare maps from two periods: epoch A, the November 2024 -- May 2026 archives, which form most of the mapping set (\EpANFp{} quality-0 spectra), and epoch B, the \EpBNMonths{} monthly archives from February 2022 to December 2023 (\EpBNFp{} spectra). Apart from March 2022, epoch B is not part of the primary mapping set. The two maps have no dayside exposures in common. Both use the same processing, calibration procedure and quality criteria, and two epoch-B months (March 2022 and March 2023) use the December 2024 umbra template for the particle background. The comparison therefore tests repeatability across disjoint exposures, not full independence. The epochs differ moderately in solar conditions (median GOES temperature of the mapped spectra \EpATmed\,MK in epoch A and \EpBTmed\,MK in epoch B) and in detector state (median Al K$\alpha$ FWHM \EpAFwhm\,eV and \EpBFwhm\,eV), so the comparison is sensitive to errors in the treatment of either.
+\begin{itemize}
+\item \emph{Cell-by-cell agreement.} In the \EpMgTwoN{} 2\textdegree{} cells with an effective footprint count $\sum_i f_{ic}\ge20$ (\cref{sec:mapping}) in both epochs, the cell means correlate with $r=\EpMgTwoR$ (Mg/Si) and \EpAlTwoR{} (Al/Si). On 10\textdegree{} blocks, formed as inverse-variance-weighted means of the 2\textdegree{} cell means and kept if their summed effective count is at least 20 in each epoch, the correlations are \EpMgTenR{} and \EpAlTenR{} (\cref{fig:epochs}).
+\item \emph{Level.} The median ratio of the epoch-B to the epoch-A cell means is \EpMgTwoRatio{} for Mg/Si and \EpAlTwoRatio{} for Al/Si, i.e.\ the two epochs agree to about 1\%.
+\item \emph{Validation.} For epochs A and B respectively, the GRS correlations are $r=\EpAGrsMgR$ and \EpBGrsMgR{} (Mg/Si) and \EpAGrsAlR{} and \EpBGrsAlR{} (Al/Si). At the nine landing sites (2\textdegree) they are $r=\EpASiteAlR$ and \EpBSiteAlR{} (Al/Si) and $r=\EpASiteMgR$ (95\% CI \EpASiteMgCI) and \EpBSiteMgR{} (\EpBSiteMgCI) (Mg/Si).
+\end{itemize}
+The cell differences between epochs exceed the formal standard errors of \cref{sec:mapping}, as expected when the per-spectrum uncertainties do not include the solar-spectrum and calibration systematics, but they show no systematic offset.
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_epochs.pdf}
+\caption{Mg/Si (left) and Al/Si (right) on 10\textdegree{} blocks from epoch B (February 2022 -- December 2023) against those from epoch A (November 2024 -- May 2026). Block values are inverse-variance-weighted means of the 2\textdegree{} cell means; blocks with an effective footprint count of at least 20 in each epoch are shown. The line is the 1:1 relation.}\label{fig:epochs}
+\end{figure}
+
+\subsection{Summary of the validation}
+Both ratios meet the support criterion, for the full mapping set and in each epoch separately. The Mg/Si result is less robust than that of Al/Si at the landing sites (\cref{sec:sites}), and Mg/Si is the more sensitive of the two to the solar spectrum (\cref{sec:xsm}). Neither map is an absolute measurement: both ratios are higher than the soil values, with a mean difference (CLASS minus soil) over the nine sites of \SiteMgTwoBias{} for Mg/Si and \SiteAlTwoBias{} for Al/Si (\cref{sec:limitations}, items 1--3). The assumed solar spectrum can account for much of the Mg/Si offset (\cref{sec:xsm}); the cause of the Al/Si offset is not resolved. We therefore present both as relative maps for spatial comparison.

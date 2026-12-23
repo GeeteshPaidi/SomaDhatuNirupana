@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Global lunar Mg/Si and Al/Si weight-ratio maps from Chandrayaan-2 CLASS using GOES solar spectra"
+title: "Global lunar Mg/Si and Al/Si weight-ratio maps from Chandrayaan-2 CLASS using GOES-derived solar spectra"
 type: software
 repository-code: "https://github.com/GeeteshPaidi/SomaDhatuNirupana"
 url: "https://github.com/GeeteshPaidi/SomaDhatuNirupana"
@@ -8,21 +8,21 @@ license: MIT
 authors:
   - family-names: Paidi
     given-names: Geetesh Chandra
-    affiliation: Independent Researcher
+    affiliation: Indian Institute of Technology Kharagpur
     email: paidigeetesh@gmail.com
     orcid: "https://orcid.org/0009-0008-1153-3079"
   - family-names: Kanjilal
     given-names: Smarak
-    affiliation: Independent Researcher
+    affiliation: Indian Institute of Technology Kharagpur
     email: smarakkanjilal@gmail.com
     orcid: "https://orcid.org/0009-0005-4361-3119"
   - family-names: Maji
     given-names: Subarno
-    affiliation: Independent Researcher
+    affiliation: Indian Institute of Technology Kharagpur
     email: subarnomaji@gmail.com
     orcid: "https://orcid.org/0009-0006-4698-6882"
-version: 2.1.0
-date-released: "2026-11-24"
+version: 2.2.0
+date-released: "2026-12-23"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21993207"

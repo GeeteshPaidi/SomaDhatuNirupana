@@ -1,37 +1,34 @@
-# Input data (public sources; see README) and regenerable intermediates
-data/raw/
-data/archive/
-data/processed/
-data/goes/
-data/grs/
-*.fits
+# input data (public sources, see README) and intermediate results
+data/*
+!data/lola/
+!data/reference/
 outputs/
+*.fits
 
 # Python
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# LaTeX build artefacts
-paper_asr/*.aux
-paper_asr/*.log
-paper_asr/*.out
-paper_asr/*.bbl
-paper_asr/*.blg
-paper_asr/*.spl
-paper_asr/*.synctex.gz
-
-# OS
-.DS_Store
-Thumbs.db
-
-data/xsm/
-
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.spl
+paper/*.synctex.gz
 *.log
 
-# Revision working files
-paper_asr/*.fdb_latexmk
-paper_asr/*.fls
-revision/response_to_reviewers.md
-submission/
-data/calib
-data/xsm_l2
+# journal submission files and working notes
+submission*/
+revision/
+paper/cover_letter.*
+paper/mark_changes.py
+TRACKER.md
+
+# operating system
+.DS_Store
+Thumbs.db
