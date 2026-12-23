@@ -5,7 +5,7 @@ the two locations discussed by Narendranath et al. (2024).
 For each location, the quality-0 mapping-set spectra whose footprint centre lies within
 --radius degrees are ranked by counts; the --n brightest are refitted with the published
 configuration (TEMP-binned detector calibration, ARF, gamma = 0, 8-17 keV proxy band)
-and plotted with diag_plots.plot_fit.
+and plotted with plot_fits.plot_fit.
 
 Outputs: outputs/maps/spectra_at_sites.{png,pdf}, spectra_at_sites.csv
 """

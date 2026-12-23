@@ -4,7 +4,7 @@ temperature within one month.
 
 Dayside 16-SCD spectra of the month are split into detector-temperature (TEMP
 header) quantile bins; each bin is stacked, the nightside particle background
-subtracted, and calibrated with the same line fit as run_month.calibrate.
+subtracted, and calibrated with the same line fit as fit_month.calibrate.
 
 Usage: python -m class_xrf.checks.line_width_temperature --month 2024/12 [--nbins 5]
 """

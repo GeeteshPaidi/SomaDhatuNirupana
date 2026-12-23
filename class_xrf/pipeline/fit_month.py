@@ -8,7 +8,7 @@ Per-month pipeline.
      Mg/Al/Si and Ca K lines in the stacked, background-subtracted dayside
      spectrum (all-16-SCD exposures), with sigma(E)^2 = sigma0^2 + F w E.
   4. Cash fit of every valid dayside spectrum (no denoising, no selection
-     other than geometry validity) with class_xrf/fitter.py.
+     other than geometry validity) with class_xrf/model/spectrum_fitter.py.
 
 Outputs (outputs/months/<YYYY_MM>/): calib.json, background.npy,
 fits.parquet (one row per dayside spectrum: header metadata, fitted

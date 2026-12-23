@@ -79,7 +79,7 @@ def load_spectra(month, l2_dir=XSM_L2_DIR):
                          "counts": np.asarray(d["COUNTS"][i], float),
                          "stat_err": np.asarray(d["STAT_ERR"][i], float),
                          "sys_err": np.asarray(d["SYS_ERR"][i], float)})
-    # Level-2 1-min spectra generated locally with XSMDAS 2.0 (class_xrf/xsm_level2.sh)
+    # Level-2 1-min spectra generated locally with XSMDAS 2.0 (class_xrf/checks/xsm_level2.sh)
     for f in sorted(glob.glob(os.path.join(l2_dir, f"ch2_xsm_{y}{mo}??_v*_level2.pha"))):
         add(fits.open(f))
     df = pd.DataFrame(rows)

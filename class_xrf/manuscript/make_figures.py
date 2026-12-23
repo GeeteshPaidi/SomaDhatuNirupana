@@ -1,5 +1,5 @@
 """
-Figures for the ASR manuscript that are not produced by make_maps.py /
+Figures of the paper that are not produced by make_maps.py /
 compare_apollo_luna_grs.py / plot_fits.py. Output: paper/figures/*.pdf.
 
   fig_solar_spectra   CHIANTI isothermal spectra at 3, 5, 8, 15 MK with K edges
